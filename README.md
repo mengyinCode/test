@@ -14,13 +14,13 @@
 ## 目标机一键安装/升级
 
 ```sh
-# 方式 A：直接拉 bootstrap（需要能访问 raw.githubusercontent.com）
-curl -fsSL https://raw.githubusercontent.com/mengyinCode/test/release/release/bootstrap.sh -o /tmp/mc-bootstrap.sh
-sh /tmp/mc-bootstrap.sh
+# 方式 A（推荐）：下载 release 分支归档并执行 bootstrap（无需 raw.githubusercontent.com）
+curl -fsSL https://github.com/mengyinCode/test/archive/refs/heads/release.tar.gz -o /tmp/mc-release.tar.gz
+mkdir -p /tmp/mc-release && tar xzf /tmp/mc-release.tar.gz -C /tmp/mc-release
+sh /tmp/mc-release/test-release/bootstrap.sh
 
-# 方式 B：下载发布包后本地解压安装（raw 不可达时）
-curl -fsSL -o /tmp/mc.tar.gz https://raw.githubusercontent.com/mengyinCode/test/release/release/mcp-console-latest.tar.gz
-mkdir -p /tmp/mc-rel && tar xzf /tmp/mc.tar.gz -C /tmp/mc-rel
+# 方式 B：直接解压发布包后运行包内 install.sh
+mkdir -p /tmp/mc-rel && tar xzf /tmp/mc-release/test-release/mcp-console-latest.tar.gz -C /tmp/mc-rel
 sh /tmp/mc-rel/mcp-console/install.sh
 ```
 
