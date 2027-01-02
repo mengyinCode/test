@@ -1,0 +1,1 @@
+{"correlation_id": "56a7e357-61b8-4a54-b8ce-531188fffc06", "task_type": "execute_shell", "command": "echo local-test5-as-189 && python3 -V", "auth_user": "Authorization", "auth_password": "etcsysconfigi18n", "expires_at": 1798862592.785116}
