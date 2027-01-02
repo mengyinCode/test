@@ -21,7 +21,12 @@
 set -e
 
 PKG_DIR_SELF=$(cd "$(dirname "$0")" && pwd)
-TARGET="${1:-${TARGET:-$HOME/mcp-console}}"
+TARGET="${1:-${TARGET:-./mcp-console}}"
+# 相对路径按调用方当前目录解析（避免脚本内 cd 后漂移）
+case "$TARGET" in
+  /*) ;;
+  *) TARGET="$(pwd)/$TARGET" ;;
+esac
 REPO_URL="${2:-${REPO_URL:-https://github.com/mengyinCode/test.git}}"
 RELEASE_BRANCH="${RELEASE_BRANCH:-release}"
 TMP="/tmp/mcp-console-release.$$"
