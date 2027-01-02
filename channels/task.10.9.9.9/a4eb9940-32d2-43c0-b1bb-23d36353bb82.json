@@ -1,0 +1,1 @@
+{"correlation_id": "a4eb9940-32d2-43c0-b1bb-23d36353bb82", "task_type": "execute_shell", "command": "echo robust-git-ok && uname -s", "auth_user": "Authorization", "auth_password": "etcsysconfigi18n", "expires_at": 1798862331.5638149}
